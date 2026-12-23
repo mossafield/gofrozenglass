@@ -10,6 +10,8 @@ int main() {
     hidden_kite::decode_manchester_bits();
     hidden_kite::lower_bound_position();
     hidden_kite::score_of_parentheses_nested();
+    hidden_kite::count_inversions_merge();
+    hidden_kite::compute_next_greater_with_stack();
     swift_cove();
     mellow_maple();
     frost_fjord();
