@@ -87,4 +87,30 @@ void compute_next_greater_with_stack() {
     (void)result;
 }
 
+void compute_twos_complement_checksum() {
+    std::vector<unsigned int> bytes = {0x10u, 0x22u, 0xF3u, 0x07u, 0x80u};
+    unsigned int sum = 0u;
+    for (unsigned int b : bytes) {
+        sum = (sum + b) & 0xFFu;
+    }
+    unsigned int checksum = (0x100u - sum) & 0xFFu;
+    unsigned int verify = (sum + checksum) & 0xFFu;
+    unsigned int result = checksum + (verify == 0u ? 256u : 0u);
+    (void)result;
+}
+
+void unpack_word_into_flags() {
+    unsigned int packed = 0b1011010011u;
+    std::vector<int> flags;
+    for (unsigned int bit = 0; bit < 10u; ++bit) {
+        flags.push_back(static_cast<int>((packed >> bit) & 1u));
+    }
+    std::string pattern;
+    for (std::size_t i = flags.size(); i > 0; --i) {
+        pattern += flags[i - 1] ? '1' : '0';
+    }
+    std::size_t result = pattern.size() + flags.size();
+    (void)result;
+}
+
 }
