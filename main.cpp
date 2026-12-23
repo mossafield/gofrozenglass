@@ -1,0 +1,19 @@
+#include "hidden_kite.h"
+
+extern "C" int bright_marble();
+extern "C" void swift_cove();
+extern "C" void mellow_maple();
+extern "C" void frost_fjord();
+extern "C" void serene_thorn();
+
+int main() {
+    hidden_kite::decode_manchester_bits();
+    hidden_kite::lower_bound_position();
+    hidden_kite::count_inversions_merge();
+    hidden_kite::score_of_parentheses_nested();
+    swift_cove();
+    mellow_maple();
+    frost_fjord();
+    serene_thorn();
+    return bright_marble();
+}
