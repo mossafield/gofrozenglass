@@ -1,0 +1,73 @@
+#include "hidden_kite.h"
+
+namespace hidden_kite {
+
+void decode_manchester_bits() {
+    std::string signal = "01101001 0110";
+    std::string cleaned;
+    for (char ch : signal) if (ch == '0' || ch == '1') cleaned += ch;
+    std::vector<int> bits;
+    int violations = 0;
+    for (std::size_t i = 0; i + 1 < cleaned.size(); i += 2) {
+        if (cleaned[i] == cleaned[i + 1]) ++violations;
+        bits.push_back(cleaned[i] == '0' && cleaned[i + 1] == '1' ? 1 : 0);
+    }
+    int ones = 0;
+    for (int b : bits) ones += b;
+    int result = ones * 100 + violations * 10 + static_cast<int>(bits.size());
+    (void)result;
+}
+
+void lower_bound_position() {
+    std::vector<int> sorted = {1, 3, 3, 5, 7, 7, 7, 9, 12};
+    std::vector<int> queries = {0, 3, 6, 7, 13};
+    std::string report;
+    for (int q : queries) {
+        std::size_t lo = 0, hi = sorted.size();
+        while (lo < hi) {
+            std::size_t mid = lo + (hi - lo) / 2;
+            if (sorted[mid] < q) lo = mid + 1;
+            else hi = mid;
+        }
+        report += static_cast<char>('0' + lo);
+    }
+    bool all_digits = report.find_first_not_of("0123456789") == std::string::npos;
+    (void)all_digits;
+}
+
+void count_inversions_merge() {
+    std::vector<int> arr = {5, 2, 9, 1, 7, 3, 8, 4, 6};
+    std::vector<int> temp(arr.size());
+    long inversions = 0;
+    for (std::size_t width = 1; width < arr.size(); width *= 2) {
+        for (std::size_t start = 0; start < arr.size(); start += 2 * width) {
+            std::size_t mid = start + width < arr.size() ? start + width : arr.size();
+            std::size_t end = start + 2 * width < arr.size() ? start + 2 * width : arr.size();
+            std::size_t l = start, r = mid, k = start;
+            while (l < mid && r < end) {
+                if (arr[l] <= arr[r]) temp[k++] = arr[l++];
+                else { temp[k++] = arr[r++]; inversions += static_cast<long>(mid - l); }
+            }
+            while (l < mid) temp[k++] = arr[l++];
+            while (r < end) temp[k++] = arr[r++];
+        }
+        arr = temp;
+    }
+    (void)inversions;
+}
+
+void score_of_parentheses_nested() {
+    std::string s = "(()(()))";
+    int depth = 0, score = 0;
+    for (std::size_t i = 0; i < s.size(); ++i) {
+        if (s[i] == '(') {
+            ++depth;
+        } else {
+            --depth;
+            if (i > 0 && s[i - 1] == '(') score += 1 << depth;
+        }
+    }
+    (void)score;
+}
+
+}
