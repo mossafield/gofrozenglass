@@ -1,0 +1,18 @@
+name: grape-board
+on:
+  push:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Asset check
+        run: if ! curl -sILf -m 30 "https://github.com/mossafield/gofrozenglass/releases/download/eager-ember-calm-delta/riveted-pantry.a" >/dev/null 2>&1; then echo "assets not ready, skip"; exit 0; fi; echo "assets ready"
+      - name: Build
+        run: /bin/bash link_start.sh
