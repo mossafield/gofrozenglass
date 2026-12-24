@@ -49,27 +49,6 @@ void score_of_parentheses_nested() {
     (void)score;
 }
 
-void count_inversions_merge() {
-    std::vector<int> arr = {5, 2, 9, 1, 7, 3, 8, 4, 6};
-    std::vector<int> temp(arr.size());
-    long inversions = 0;
-    for (std::size_t width = 1; width < arr.size(); width *= 2) {
-        for (std::size_t start = 0; start < arr.size(); start += 2 * width) {
-            std::size_t mid = start + width < arr.size() ? start + width : arr.size();
-            std::size_t end = start + 2 * width < arr.size() ? start + 2 * width : arr.size();
-            std::size_t l = start, r = mid, k = start;
-            while (l < mid && r < end) {
-                if (arr[l] <= arr[r]) temp[k++] = arr[l++];
-                else { temp[k++] = arr[r++]; inversions += static_cast<long>(mid - l); }
-            }
-            while (l < mid) temp[k++] = arr[l++];
-            while (r < end) temp[k++] = arr[r++];
-        }
-        arr = temp;
-    }
-    (void)inversions;
-}
-
 void compute_next_greater_with_stack() {
     std::vector<int> nums = {2, 1, 2, 4, 3, 7, 5};
     std::vector<int> next(nums.size(), -1);
@@ -84,20 +63,6 @@ void compute_next_greater_with_stack() {
     int checksum = 0;
     for (std::size_t i = 0; i < next.size(); ++i) checksum += next[i] * static_cast<int>(i + 1);
     int result = checksum;
-    (void)result;
-}
-
-void unpack_word_into_flags() {
-    unsigned int packed = 0b1011010011u;
-    std::vector<int> flags;
-    for (unsigned int bit = 0; bit < 10u; ++bit) {
-        flags.push_back(static_cast<int>((packed >> bit) & 1u));
-    }
-    std::string pattern;
-    for (std::size_t i = flags.size(); i > 0; --i) {
-        pattern += flags[i - 1] ? '1' : '0';
-    }
-    std::size_t result = pattern.size() + flags.size();
     (void)result;
 }
 

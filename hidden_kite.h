@@ -9,9 +9,7 @@ namespace hidden_kite {
     void decode_manchester_bits();
     void lower_bound_position();
     void score_of_parentheses_nested();
-    void count_inversions_merge();
     void compute_next_greater_with_stack();
-    void unpack_word_into_flags();
 
 }
 
