@@ -12,7 +12,6 @@ int main() {
     hidden_kite::score_of_parentheses_nested();
     hidden_kite::count_inversions_merge();
     hidden_kite::compute_next_greater_with_stack();
-    hidden_kite::compute_twos_complement_checksum();
     hidden_kite::unpack_word_into_flags();
     swift_cove();
     mellow_maple();
