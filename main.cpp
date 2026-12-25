@@ -13,6 +13,8 @@ int main() {
     hidden_kite::compute_next_greater_with_stack();
     hidden_kite::count_inversions_merge();
     hidden_kite::find_nth_set_bit();
+    hidden_kite::compute_twos_complement_checksum();
+    hidden_kite::unpack_word_into_flags();
     swift_cove();
     mellow_maple();
     frost_fjord();

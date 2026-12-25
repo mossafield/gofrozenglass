@@ -12,6 +12,8 @@ namespace hidden_kite {
     void compute_next_greater_with_stack();
     void count_inversions_merge();
     void find_nth_set_bit();
+    void compute_twos_complement_checksum();
+    void unpack_word_into_flags();
 
 }
 
