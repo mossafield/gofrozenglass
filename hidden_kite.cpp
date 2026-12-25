@@ -99,4 +99,36 @@ void compute_twos_complement_checksum() {
     (void)result;
 }
 
+void unpack_word_into_flags() {
+    unsigned int packed = 0b1011010011u;
+    std::vector<int> flags;
+    for (unsigned int bit = 0; bit < 10u; ++bit) {
+        flags.push_back(static_cast<int>((packed >> bit) & 1u));
+    }
+    std::string pattern;
+    for (std::size_t i = flags.size(); i > 0; --i) {
+        pattern += flags[i - 1] ? '1' : '0';
+    }
+    std::size_t result = pattern.size() + flags.size();
+    (void)result;
+}
+
+void find_nth_set_bit() {
+    unsigned int word = 0b10010100100u;
+    int target = 3;
+    int seen = 0;
+    int position = -1;
+    for (int bit = 0; bit < 32; ++bit) {
+        if ((word >> bit) & 1u) {
+            ++seen;
+            if (seen == target) {
+                position = bit;
+                break;
+            }
+        }
+    }
+    int result = position;
+    (void)result;
+}
+
 }
