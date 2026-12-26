@@ -14,6 +14,8 @@ int main() {
     hidden_kite::count_inversions_merge();
     hidden_kite::find_nth_set_bit();
     hidden_kite::unpack_word_into_flags();
+    hidden_kite::compute_twos_complement_checksum();
+    hidden_kite::manacher_longest_palindrome();
     swift_cove();
     mellow_maple();
     frost_fjord();

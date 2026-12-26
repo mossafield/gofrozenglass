@@ -13,6 +13,8 @@ namespace hidden_kite {
     void count_inversions_merge();
     void find_nth_set_bit();
     void unpack_word_into_flags();
+    void compute_twos_complement_checksum();
+    void manacher_longest_palindrome();
 
 }
 
