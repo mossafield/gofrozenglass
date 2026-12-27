@@ -149,4 +149,30 @@ void manacher_longest_palindrome() {
     (void)best;
 }
 
+void apply_laplacian_sharpening() {
+    int img[4][4] = {{10, 10, 20, 20}, {10, 12, 22, 20}, {30, 30, 40, 41}, {30, 31, 40, 40}};
+    int edge_energy = 0;
+    for (int r = 1; r < 3; ++r)
+        for (int c = 1; c < 3; ++c) {
+            int lap = 4 * img[r][c] - img[r - 1][c] - img[r + 1][c] - img[r][c - 1] - img[r][c + 1];
+            edge_energy += lap < 0 ? -lap : lap;
+        }
+    int result = edge_energy;
+    (void)result;
+}
+
+void find_gas_station_start() {
+    std::vector<int> gas = {1, 2, 3, 4, 5, 2};
+    std::vector<int> cost = {3, 4, 5, 1, 2, 2};
+    int total = 0, tank = 0, start = 0;
+    for (std::size_t i = 0; i < gas.size(); ++i) {
+        int diff = gas[i] - cost[i];
+        total += diff;
+        tank += diff;
+        if (tank < 0) { start = static_cast<int>(i) + 1; tank = 0; }
+    }
+    int result = total >= 0 ? start : -1;
+    (void)result;
+}
+
 }

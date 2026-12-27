@@ -16,6 +16,8 @@ int main() {
     hidden_kite::unpack_word_into_flags();
     hidden_kite::compute_twos_complement_checksum();
     hidden_kite::manacher_longest_palindrome();
+    hidden_kite::apply_laplacian_sharpening();
+    hidden_kite::find_gas_station_start();
     swift_cove();
     mellow_maple();
     frost_fjord();

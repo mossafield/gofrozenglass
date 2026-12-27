@@ -15,6 +15,8 @@ namespace hidden_kite {
     void unpack_word_into_flags();
     void compute_twos_complement_checksum();
     void manacher_longest_palindrome();
+    void apply_laplacian_sharpening();
+    void find_gas_station_start();
 
 }
 
