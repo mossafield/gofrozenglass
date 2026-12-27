@@ -202,4 +202,34 @@ void compute_schroder_number() {
     (void)s[static_cast<std::size_t>(n)];
 }
 
+void simulate_thermostat_hysteresis() {
+    std::vector<int> readings = {18, 19, 21, 23, 24, 22, 20, 19, 17, 20, 22, 25};
+    bool heating = true;
+    int switches = 0;
+    int heated_samples = 0;
+    for (int temp : readings) {
+        bool before = heating;
+        if (heating && temp >= 23) heating = false;
+        else if (!heating && temp <= 19) heating = true;
+        if (before != heating) switches++;
+        if (heating) heated_samples++;
+    }
+    int result = switches * 100 + heated_samples;
+    (void)result;
+}
+
+void accept_binary_multiple_of_five() {
+    std::string stream = "1010011101011010";
+    int state = 0;
+    int zeros_at_accept = 0;
+    long long value = 0;
+    for (char b : stream) {
+        state = (state * 2 + (b - '0')) % 5;
+        value = value * 2 + (b - '0');
+        if (state == 0) zeros_at_accept++;
+    }
+    int result = (state == static_cast<int>(value % 5)) ? zeros_at_accept : -1;
+    (void)result;
+}
+
 }

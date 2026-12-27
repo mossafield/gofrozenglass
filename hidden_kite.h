@@ -19,6 +19,8 @@ namespace hidden_kite {
     void find_gas_station_start();
     void add_binary_strings();
     void compute_schroder_number();
+    void simulate_thermostat_hysteresis();
+    void accept_binary_multiple_of_five();
 
 }
 
