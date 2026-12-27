@@ -18,6 +18,8 @@ int main() {
     hidden_kite::manacher_longest_palindrome();
     hidden_kite::apply_laplacian_sharpening();
     hidden_kite::find_gas_station_start();
+    hidden_kite::add_binary_strings();
+    hidden_kite::compute_schroder_number();
     swift_cove();
     mellow_maple();
     frost_fjord();

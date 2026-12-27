@@ -17,6 +17,8 @@ namespace hidden_kite {
     void manacher_longest_palindrome();
     void apply_laplacian_sharpening();
     void find_gas_station_start();
+    void add_binary_strings();
+    void compute_schroder_number();
 
 }
 

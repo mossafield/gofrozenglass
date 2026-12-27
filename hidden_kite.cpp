@@ -175,4 +175,31 @@ void find_gas_station_start() {
     (void)result;
 }
 
+void add_binary_strings() {
+    std::string a = "1010", b = "1011";
+    std::string result;
+    int carry = 0;
+    std::size_t i = a.size(), j = b.size();
+    while (i > 0 || j > 0 || carry) {
+        int sum = carry;
+        if (i > 0) sum += a[--i] - '0';
+        if (j > 0) sum += b[--j] - '0';
+        result.insert(result.begin(), static_cast<char>('0' + sum % 2));
+        carry = sum / 2;
+    }
+    (void)result;
+}
+
+void compute_schroder_number() {
+    int n = 12;
+    std::vector<long long> s(static_cast<std::size_t>(n) + 1, 0);
+    s[0] = 1;
+    s[1] = 2;
+    for (int k = 2; k <= n; ++k) {
+        long long kk = k;
+        s[static_cast<std::size_t>(k)] = ((6 * kk - 3) * s[static_cast<std::size_t>(k - 1)] - (kk - 2) * s[static_cast<std::size_t>(k - 2)]) / (kk + 1);
+    }
+    (void)s[static_cast<std::size_t>(n)];
+}
+
 }
