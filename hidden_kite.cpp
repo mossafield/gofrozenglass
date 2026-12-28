@@ -119,18 +119,6 @@ void unpack_word_into_flags() {
     (void)result;
 }
 
-void compute_twos_complement_checksum() {
-    std::vector<unsigned int> bytes = {0x10u, 0x22u, 0xF3u, 0x07u, 0x80u};
-    unsigned int sum = 0u;
-    for (unsigned int b : bytes) {
-        sum = (sum + b) & 0xFFu;
-    }
-    unsigned int checksum = (0x100u - sum) & 0xFFu;
-    unsigned int verify = (sum + checksum) & 0xFFu;
-    unsigned int result = checksum + (verify == 0u ? 256u : 0u);
-    (void)result;
-}
-
 void manacher_longest_palindrome() {
     std::string src = "babadabac";
     std::string t = "#";
@@ -215,20 +203,6 @@ void simulate_thermostat_hysteresis() {
         if (heating) heated_samples++;
     }
     int result = switches * 100 + heated_samples;
-    (void)result;
-}
-
-void accept_binary_multiple_of_five() {
-    std::string stream = "1010011101011010";
-    int state = 0;
-    int zeros_at_accept = 0;
-    long long value = 0;
-    for (char b : stream) {
-        state = (state * 2 + (b - '0')) % 5;
-        value = value * 2 + (b - '0');
-        if (state == 0) zeros_at_accept++;
-    }
-    int result = (state == static_cast<int>(value % 5)) ? zeros_at_accept : -1;
     (void)result;
 }
 

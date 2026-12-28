@@ -14,14 +14,12 @@ int main() {
     hidden_kite::count_inversions_merge();
     hidden_kite::find_nth_set_bit();
     hidden_kite::unpack_word_into_flags();
-    hidden_kite::compute_twos_complement_checksum();
     hidden_kite::manacher_longest_palindrome();
     hidden_kite::apply_laplacian_sharpening();
     hidden_kite::find_gas_station_start();
     hidden_kite::add_binary_strings();
     hidden_kite::compute_schroder_number();
     hidden_kite::simulate_thermostat_hysteresis();
-    hidden_kite::accept_binary_multiple_of_five();
     swift_cove();
     mellow_maple();
     frost_fjord();
