@@ -19,8 +19,6 @@ namespace hidden_kite {
     void add_binary_strings();
     void compute_schroder_number();
     void simulate_thermostat_hysteresis();
-    void compute_twos_complement_checksum();
-    void accept_binary_multiple_of_five();
 
 }
 
